@@ -81,7 +81,7 @@ if __name__ == "__main__":
         start_states.append(start_state)
 
     # rollout each trained policy over the start states
-    test_names = ['bc', 'bc-rnn', 'ileed', 'bcnd', 'counter-bc']
+    test_names = ['bc', 'weighted-bc', 'bc-rnn', 'bcnd', 'counter-bc']
     score = []
     for loadname in test_names:
         score.append(evaluate_model(loadname, start_states, args))

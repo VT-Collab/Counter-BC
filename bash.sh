@@ -13,7 +13,7 @@ for demos_size in "${demos[@]}"; do
     python3 get_data.py --n_interactions $demos_size --noise_type uniform --sigma 0.5 --delta 0.5
     python3 train_bc.py --device cuda
     python3 train_bc-rnn.py --device cuda
-    python3 train_ileed.py --device cuda
+    python3 train_weighted-bc.py --device cuda
     python3 train_bcnd.py --device cuda
     python3 train_counter-bc.py --device cuda
     python3 test.py --savename ${demos_size}.csv

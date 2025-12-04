@@ -5,11 +5,11 @@ from torch.utils.data import DataLoader
 import argparse
 
 
-# train ileed model
+# train weighted-bc model
 def train_model(args):
 
     # training parameters
-    print("[-] training ileed")
+    print("[-] training weighted-bc")
     EPOCH = 1000
     LR = 0.001
 
@@ -48,7 +48,7 @@ def train_model(args):
             
         if epoch % 500 == 0:
             print(epoch, loss.item())
-            torch.save(model.state_dict(), "models/ileed")
+            torch.save(model.state_dict(), "models/weighted-bc")
 
 # train models
 if __name__ == "__main__":

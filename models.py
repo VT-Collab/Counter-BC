@@ -15,7 +15,7 @@ class GaussianPolicy(nn.Module):
         self.mean_linear = nn.Linear(hidden_dim, action_dim)
         self.log_std_linear = nn.Linear(hidden_dim, action_dim)
 
-        # state confidence for ILEED
+        # state confidence for Weighted-BC
         self.rho_1 = nn.Linear(state_dim, hidden_dim)
         self.rho_2 = nn.Linear(hidden_dim, hidden_dim)
         self.rho_3 = nn.Linear(hidden_dim, 1)
@@ -26,7 +26,7 @@ class GaussianPolicy(nn.Module):
         self.LOG_SIG_MAX = 2
         self.LOG_SIG_MIN = -20
 
-    # state confidence for ILEED
+    # state confidence for Weighted-BC
     def rho(self, state):
         x = self.m(self.rho_1(state))
         x = self.m(self.rho_2(x))
